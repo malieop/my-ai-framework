@@ -11,6 +11,7 @@ DOCUMENTS = [
     "README.md",
     "agents/feature-design-partner.md",
     "agents/feature-implementor.md",
+    "agents/planner.md",
     "workflows/feature-design.md",
     "workflows/feature-implementation.md",
     "templates/implementation/plan.md",
@@ -24,6 +25,7 @@ DOCUMENTS = [
     "adapters/opencode/README.md",
     "adapters/opencode/agents/feature-design.md",
     "adapters/opencode/agents/feature-implementor.md",
+    "adapters/opencode/agents/planner.md",
     "adapters/opencode/commands/feature-design.md",
     "adapters/opencode/commands/feature-implementation.md",
 ]
@@ -258,9 +260,21 @@ class FrameworkTests(unittest.TestCase):
 
     def test_framework_project_denies_role_edits(self):
         config = json.loads((ROOT / ".opencode/opencode.jsonc").read_text())
-        self.assertEqual(set(config["agents"]), {"feature-design", "feature-implementor"})
+        self.assertEqual(set(config["agents"]), {"feature-design", "feature-implementor", "planner"})
         for agent in config["agents"].values():
             self.assertEqual(agent["permissions"], [{"action": "edit", "resource": "*", "effect": "deny"}])
+
+    def test_planner_checkpoint_and_handoff_instructions(self):
+        planner = (ROOT / "agents/planner.md").read_text()
+        adapter = (ROOT / "adapters/opencode/agents/planner.md").read_text()
+        for term in ("temp/plan/<slug>.md", "exploring", "designing", "ready-for-review", "approved", "explicit user approval", "Delegation / Handoff Notes"):
+            with self.subTest(term=term):
+                self.assertIn(term, planner)
+        self.assertIn("\nmode: primary\n", adapter)
+        self.assertIn("\nmodel: github-copilot/gemini-4-neon#high\n", adapter)
+        self.assertIn("<framework-root>/agents/planner.md", adapter)
+        self.assertIn('action: edit, resource: "temp/plan/*.md", effect: allow', adapter)
+        self.assertIn('action: edit, resource: "**/my-ai-framework/**", effect: deny', adapter)
 
 
 if __name__ == "__main__":
