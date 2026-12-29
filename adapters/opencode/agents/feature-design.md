@@ -1,6 +1,8 @@
 ---
 description: Discuss feature architecture and thin slices without implementing application changes
 mode: primary
+model: github-copilot/gemini-4-neon
+variant: high
 permissions:
   - { action: "*", resource: "*", effect: deny }
   - { action: read, resource: "*", effect: allow }

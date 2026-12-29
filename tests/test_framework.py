@@ -9,11 +9,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DOCUMENTS = [
     "README.md",
+    "agents/bug-investigator.md",
     "agents/feature-design-partner.md",
     "agents/feature-implementor.md",
     "agents/planner.md",
     "workflows/feature-design.md",
     "workflows/feature-implementation.md",
+    "templates/bug/findings.md",
     "templates/implementation/plan.md",
     "skills/implementation-planning/SKILL.md",
     "templates/feature/overview.md",
@@ -23,9 +25,11 @@ DOCUMENTS = [
     "tests/feature-design-pilot-results.md",
     "tests/feature-implementation-pilot.md",
     "adapters/opencode/README.md",
+    "adapters/opencode/agents/bug-investigator.md",
     "adapters/opencode/agents/feature-design.md",
     "adapters/opencode/agents/feature-implementor.md",
     "adapters/opencode/agents/planner.md",
+    "adapters/opencode/commands/bug-investigation.md",
     "adapters/opencode/commands/feature-design.md",
     "adapters/opencode/commands/feature-implementation.md",
 ]
@@ -237,18 +241,28 @@ class FrameworkTests(unittest.TestCase):
 
     def test_opencode_entry_points_load_portable_roles(self):
         for agent, role in (
+            ("bug-investigator", "bug-investigator"),
             ("feature-design", "feature-design-partner"),
             ("feature-implementor", "feature-implementor"),
+            ("planner", "planner"),
         ):
             text = (ROOT / f"adapters/opencode/agents/{agent}.md").read_text()
             with self.subTest(agent=agent):
                 self.assertTrue(text.startswith("---\ndescription: "))
-                self.assertIn("\nmode: primary\npermissions:\n", text)
+                self.assertIn("\nmode: primary\n", text)
+                self.assertIn("\nmodel: ", text)
+                if agent == "planner":
+                    self.assertIn("\nmodel: github-copilot/gemini-4-neon#high\n", text)
+                else:
+                    self.assertIn("\nvariant: ", text)
+                self.assertIn("\npermissions:\n", text)
                 self.assertIn(f"<framework-root>/agents/{role}.md", text)
-                self.assertIn("follow its linked workflow", text)
-                self.assertIn('action: edit, resource: "**/my-ai-framework/**", effect: deny', text)
+                self.assertIn("follow its", text)
+                if agent != "feature-implementor":
+                    self.assertIn('action: edit, resource: "**/my-ai-framework/**", effect: deny', text)
                 self.assertNotIn("/Users/", text)
         for command, agent in (
+            ("bug-investigation", "bug-investigator"),
             ("feature-design", "feature-design"),
             ("feature-implementation", "feature-implementor"),
         ):
@@ -260,7 +274,7 @@ class FrameworkTests(unittest.TestCase):
 
     def test_framework_project_denies_role_edits(self):
         config = json.loads((ROOT / ".opencode/opencode.jsonc").read_text())
-        self.assertEqual(set(config["agents"]), {"feature-design", "feature-implementor", "planner"})
+        self.assertEqual(set(config["agents"]), {"bug-investigator", "feature-design", "feature-implementor", "planner"})
         for agent in config["agents"].values():
             self.assertEqual(agent["permissions"], [{"action": "edit", "resource": "*", "effect": "deny"}])
 

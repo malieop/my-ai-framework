@@ -41,15 +41,17 @@ Use `--config-dir` for isolated installation tests; adapters must use that direc
 ```text
 <global-config-dir>/
 ├── frameworks/my-ai-framework -> <repository>/
+├── agents/bug-investigator.md -> <repository>/adapters/opencode/agents/bug-investigator.md
 ├── agents/feature-design.md -> <repository>/adapters/opencode/agents/feature-design.md
 ├── agents/feature-implementor.md -> <repository>/adapters/opencode/agents/feature-implementor.md
 ├── agents/planner.md -> <repository>/adapters/opencode/agents/planner.md
+├── commands/bug-investigation.md -> <repository>/adapters/opencode/commands/bug-investigation.md
 ├── commands/feature-design.md -> <repository>/adapters/opencode/commands/feature-design.md
 └── commands/feature-implementation.md -> <repository>/adapters/opencode/commands/feature-implementation.md
 ```
 
-Choose `feature-design`, `feature-implementor`, or `planner` from OpenCode's agent selector.
-Alternatively, run `/feature-design <problem>` or `/feature-implementation <saved-slice-path>`.
+Choose `feature-design`, `feature-implementor`, `bug-investigator`, or `planner` from OpenCode's agent selector.
+Alternatively, run `/feature-design <problem>`, `/feature-implementation <saved-slice-path>`, or `/bug-investigation <issue-or-symptom>`.
 Commands select their corresponding agents in the current session. Neither command authorizes implementation or file writes.
 Agents read the portable role instructions, which link to their workflows. Workflow Markdown is not a separate OpenCode registry.
 

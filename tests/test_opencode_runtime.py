@@ -67,8 +67,8 @@ class OpenCodeRuntimeTests(unittest.TestCase):
                 # First discovery can be asynchronous. Reload awaits replacement location builds.
                 call("post", "/api/location/reload")
                 agents = call("get", "/api/agent?" + query)["data"]
-                selected = [a for a in agents if a["id"] in ("feature-design", "feature-implementor", "planner")]
-                self.assertEqual(len(selected), 3)
+                selected = [a for a in agents if a["id"] in ("bug-investigator", "feature-design", "feature-implementor", "planner")]
+                self.assertEqual(len(selected), 4)
                 for agent in selected:
                     self.assertEqual(agent["mode"], "primary")
                     self.assertFalse(agent["hidden"])
@@ -77,7 +77,7 @@ class OpenCodeRuntimeTests(unittest.TestCase):
                 self.assertIn({"action": "edit", "resource": "temp/plan/*.md", "effect": "allow"}, planner["permissions"])
                 self.assertIn({"action": "edit", "resource": "**/my-ai-framework/**", "effect": "deny"}, planner["permissions"])
                 commands = call("get", "/api/command?" + query)["data"]
-                self.assertTrue({"feature-design", "feature-implementation"} <= {c["name"] for c in commands})
+                self.assertTrue({"bug-investigation", "feature-design", "feature-implementation"} <= {c["name"] for c in commands})
                 skills = call("get", "/api/skill?" + query)["data"]
                 linked = [s for s in skills if "frameworks/my-ai-framework/skills/" in s["path"]]
                 expected = {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")}
@@ -87,7 +87,7 @@ class OpenCodeRuntimeTests(unittest.TestCase):
                 framework_query = urlencode({"location[directory]": str(ROOT)})
                 framework_agents = call("get", "/api/agent?" + framework_query)["data"]
                 for agent in framework_agents:
-                    if agent["id"] in ("feature-design", "feature-implementor", "planner"):
+                    if agent["id"] in ("bug-investigator", "feature-design", "feature-implementor", "planner"):
                         edit_rules = [r for r in agent["permissions"] if r["action"] in ("*", "edit")]
                         self.assertEqual(edit_rules[-1], {"action": "edit", "resource": "*", "effect": "deny"})
             finally:

@@ -11,6 +11,11 @@
         { "action": "edit", "resource": "*", "effect": "deny" }
       ]
     },
+    "bug-investigator": {
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" }
+      ]
+    },
     "planner": {
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" }

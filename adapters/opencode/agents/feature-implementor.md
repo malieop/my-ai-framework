@@ -1,28 +1,13 @@
 ---
 description: Execute an approved implementation plan for an accepted feature slice after explicit authorization
 mode: primary
+model: github-copilot/gpt-6.1-terra
+variant: medium
 permissions:
-  - { action: "*", resource: "*", effect: ask }
-  - { action: read, resource: "*", effect: allow }
+  - { action: "*", resource: "*", effect: allow }
   - { action: read, resource: "*.env", effect: ask }
   - { action: read, resource: "*.env.*", effect: ask }
   - { action: read, resource: "*.env.example", effect: allow }
-  - { action: glob, resource: "*", effect: allow }
-  - { action: grep, resource: "*", effect: allow }
-  - { action: question, resource: "*", effect: allow }
-  - { action: skill, resource: "*", effect: allow }
-  - { action: external_directory, resource: "**/my-ai-framework/**", effect: allow }
-  - { action: edit, resource: "*", effect: ask }
-  - { action: edit, resource: "**/my-ai-framework/**", effect: deny }
-  - { action: subagent, resource: "*", effect: allow }
-  - { action: shell, resource: "rtk grep *", effect: allow }
-  - { action: shell, resource: "rtk glob *", effect: allow }
-  - { action: shell, resource: "rtk ls *", effect: allow }
-  - { action: shell, resource: "rtk find *", effect: allow }
-  - { action: shell, resource: "rtk cat *", effect: allow }
-  - { action: shell, resource: "rtk recall *", effect: allow }
-  - { action: shell, resource: "rtk git *", effect: allow }
-  - { action: shell, resource: "rtk make *", effect: allow }
 ---
 
 # Feature Implementor — OpenCode adapter

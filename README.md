@@ -59,6 +59,12 @@ Copy the [templates](templates/feature/) only when an artifact is useful. Don't 
 
 There is no separate decision ledger. The proposal preserves architectural choices and their history.
 
+## Investigate a bug
+
+1. Select `bug-investigator` or run `/bug-investigation <issue-or-symptom>`, or give your assistant [the Bug Investigator instructions](agents/bug-investigator.md).
+2. The agent creates `bug-analysis/<bug-slug>/` in the target workspace to store `findings.md` (using the [findings template](templates/bug/findings.md)) and supporting files such as `logs.txt` or `traces.json`.
+3. Review the root-cause analysis and proposed fix plan, then switch to Build to implement the fix.
+
 ## Example prompts
 
 - “Challenge this proposal against our existing architecture.”
